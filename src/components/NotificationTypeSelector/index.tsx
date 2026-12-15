@@ -39,6 +39,9 @@ const messages = defineMessages('components.NotificationTypeSelector', {
     'Send notifications when media requests are declined.',
   usermediadeclinedDescription:
     'Get notified when your media requests are declined.',
+  mediarequestdeleted: 'Request Deleted',
+  mediarequestdeletedDescription:
+    'Send notifications when media requests are deleted.',
   issuecreated: 'Issue Reported',
   issuecreatedDescription: 'Send notifications when issues are reported.',
   userissuecreatedDescription: 'Get notified when other users report issues.',
@@ -106,6 +109,7 @@ export enum Notification {
   ISSUE_RESOLVED = 1024,
   ISSUE_REOPENED = 2048,
   MEDIA_AUTO_REQUESTED = 4096,
+  MEDIA_REQUEST_DELETED = 8192,
 }
 
 export const ALL_NOTIFICATIONS = Object.values(Notification)
@@ -262,6 +266,16 @@ const NotificationTypeSelector = ({
         value: Notification.MEDIA_DECLINED,
         hasNotifyUser: true,
         hidden: allRequestsAutoApproved,
+      },
+      {
+        id: 'media-request-deleted',
+        name: intl.formatMessage(messages.mediarequestdeleted),
+        description: intl.formatMessage(
+          messages.mediarequestdeletedDescription
+        ),
+        value: Notification.MEDIA_REQUEST_DELETED,
+        hasNotifyUser: false,
+        hidden: user && !hasPermission(Permission.MANAGE_REQUESTS),
       },
       {
         id: 'media-available',

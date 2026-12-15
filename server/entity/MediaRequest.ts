@@ -772,6 +772,9 @@ export class MediaRequest {
         case Notification.MEDIA_FAILED:
           event = `${entity.is4k ? '4K ' : ''}${mediaType} Request Failed`;
           break;
+        case Notification.MEDIA_REQUEST_DELETED:
+          event = `${entity.is4k ? '4K ' : ''}${mediaType} Request Deleted`;
+          break;
       }
 
       if (entity.type === MediaType.MOVIE) {

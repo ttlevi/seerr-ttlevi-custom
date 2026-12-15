@@ -6,6 +6,7 @@ const globalMessages = defineMessages('notifications.common', {
   pendingApproval: 'Pending Approval',
   processing: 'Processing',
   available: 'Available',
+  deleted: 'Deleted',
   declined: 'Declined',
   failed: 'Failed',
   commentFrom: 'Comment from {userName}',

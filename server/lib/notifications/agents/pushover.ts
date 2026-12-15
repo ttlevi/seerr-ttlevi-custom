@@ -130,6 +130,9 @@ class PushoverAgent
           status = intl.formatMessage(globalMessages.declined);
           priority = 1;
           break;
+        case Notification.MEDIA_REQUEST_DELETED:
+          status = intl.formatMessage(globalMessages.deleted);
+          break;
         case Notification.MEDIA_FAILED:
           status = intl.formatMessage(globalMessages.failed);
           priority = 1;

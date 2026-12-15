@@ -130,6 +130,10 @@ class DiscordAgent
           color = EmbedColors.RED;
           status = intl.formatMessage(globalMessages.declined);
           break;
+        case Notification.MEDIA_REQUEST_DELETED:
+          color = EmbedColors.RED;
+          status = intl.formatMessage(globalMessages.deleted);
+          break;
         case Notification.MEDIA_FAILED:
           color = EmbedColors.RED;
           status = intl.formatMessage(globalMessages.failed);

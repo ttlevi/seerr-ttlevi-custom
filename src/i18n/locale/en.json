@@ -401,6 +401,8 @@
   "components.NotificationTypeSelector.mediadeclinedDescription": "Send notifications when media requests are declined.",
   "components.NotificationTypeSelector.mediafailed": "Request Processing Failed",
   "components.NotificationTypeSelector.mediafailedDescription": "Send notifications when media requests fail to be added to Radarr or Sonarr.",
+  "components.NotificationTypeSelector.mediarequestdeleted": "Request Deleted",
+  "components.NotificationTypeSelector.mediarequestdeletedDescription": "Send notifications when media requests are deleted.",
   "components.NotificationTypeSelector.mediarequested": "Request Pending Approval",
   "components.NotificationTypeSelector.mediarequestedDescription": "Send notifications when users submit new media requests which require approval.",
   "components.NotificationTypeSelector.notificationTypes": "Notification Types",

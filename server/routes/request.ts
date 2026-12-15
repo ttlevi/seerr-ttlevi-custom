@@ -21,6 +21,7 @@ import type {
   MediaRequestBody,
   RequestResultsResponse,
 } from '@server/interfaces/api/requestInterfaces';
+import { Notification } from '@server/lib/notifications';
 import { Permission } from '@server/lib/permissions';
 import { getSettings } from '@server/lib/settings';
 import logger from '@server/logger';
@@ -739,6 +740,12 @@ requestRoutes.delete('/:requestId', async (req, res, next) => {
       }
 
       await requestRepository.remove(request);
+
+      MediaRequest.sendNotification(
+        request,
+        request.media,
+        Notification.MEDIA_REQUEST_DELETED
+      );
 
       return res.status(204).send();
     });

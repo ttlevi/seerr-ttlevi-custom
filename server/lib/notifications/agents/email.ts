@@ -45,6 +45,9 @@ const messages = defineMessages('notifications.agents.email', {
   declinedRequest: 'Your request for the following {mediaType} was declined:',
   declinedRequest4k:
     'Your request for the following {mediaType} in 4K was declined:',
+  deletedRequest: 'The following {mediaType} request was deleted:',
+  deletedRequest4k:
+    'The following {mediaType} request in 4K was deleted:',
   failedRequest:
     'A request for the following {mediaType} failed to be added to {service}:',
   failedRequest4k:
@@ -180,6 +183,12 @@ class EmailAgent
                   ? 'Radarr'
                   : 'Sonarr',
             }
+          );
+          break;
+        case Notification.MEDIA_REQUEST_DELETED:
+          body = intl.formatMessage(
+            is4k ? messages.deletedRequest4k : messages.deletedRequest,
+            { mediaType }
           );
           break;
       }

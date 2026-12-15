@@ -108,6 +108,9 @@ class TelegramAgent
         case Notification.MEDIA_DECLINED:
           status = intl.formatMessage(globalMessages.declined);
           break;
+        case Notification.MEDIA_REQUEST_DELETED:
+          status = intl.formatMessage(globalMessages.deleted);
+          break;
         case Notification.MEDIA_FAILED:
           status = intl.formatMessage(globalMessages.failed);
           break;

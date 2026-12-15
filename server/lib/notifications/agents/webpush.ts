@@ -22,6 +22,7 @@ const messages = defineMessages('notifications.agents.webpush', {
     'Automatically approved a new {quality}{mediaType} request from {userName}.',
   available: 'Your {quality}{mediaType} request is now available!',
   declined: 'Your {quality}{mediaType} request was declined.',
+  requestDeleted: 'The {quality}{mediaType} request was deleted.',
   failed: 'Failed to process {quality}{mediaType} request.',
   pending:
     'Approval required for a new {quality}{mediaType} request from {userName}.',
@@ -123,6 +124,12 @@ class WebPushAgent
         break;
       case Notification.MEDIA_DECLINED:
         message = intl.formatMessage(messages.declined, {
+          quality,
+          mediaType,
+        });
+        break;
+      case Notification.MEDIA_REQUEST_DELETED:
+        message = intl.formatMessage(messages.requestDeleted, {
           quality,
           mediaType,
         });
